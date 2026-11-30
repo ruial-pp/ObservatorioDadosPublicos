@@ -7,6 +7,31 @@ import requests
 from bs4 import BeautifulSoup
 
 
+def apresentar_estatisticas(registos):
+    # Opção B: contar as citações de cada autor nos dados já recolhidos.
+    contagens = {}
+
+    if len(registos) == 0:
+        print("Não existem citações para calcular estatísticas.")
+    else:
+        for registo in registos:
+            autor = registo["autor"]
+            if autor in contagens:
+                contagens[autor] = contagens[autor] + 1
+            else:
+                contagens[autor] = 1
+
+        print("\nCITAÇÕES POR AUTOR")
+        print("-----------------")
+        # A ordem corresponde à primeira ocorrência de cada autor na página.
+        for autor in contagens:
+            print(f"{autor}: {contagens[autor]}")
+
+        print("Total de autores:", len(contagens))
+
+    return contagens
+
+
 # O bloco seguinte corre quando este ficheiro é executado no Spyder ou no terminal.
 if __name__ == "__main__":
     url = "https://quotes.toscrape.com/"
@@ -50,3 +75,4 @@ if __name__ == "__main__":
             escritor.writerows(registos)
 
         print("CSV de citações criado:", caminho_csv)
+        apresentar_estatisticas(registos)

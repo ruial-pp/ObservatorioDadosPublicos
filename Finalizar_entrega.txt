@@ -1,0 +1,18 @@
+FINALIZAR A ENTREGA
+Observatório de Dados Públicos | UFCD 10806
+
+1. Abra a pasta ObservatorioDadosPublicos no Spyder.
+2. Confirme o interpretador e as duas bibliotecas, conforme o README.
+3. Execute api_utilizadores.py com F5. Confirme a mensagem de sucesso e guarde uma captura da consola.
+4. Execute scraping_citacoes.py com F5. Confirme a exportação e o resumo por autor. Guarde outra captura.
+5. Na consola, execute apresentar_estatisticas([]) e guarde uma captura da mensagem de ausência de resultados.
+6. Abra os dois CSV no Excel e confirme nome/email e texto/autor em duas colunas, com dez linhas de dados se os serviços mantiverem o conjunto atual.
+7. Crie um repositório GitHub vazio. Restaure o histórico do bundle e publique conforme o README.
+8. Acrescente os links do repositório e dos commits ao documento de respostas e inclua as capturas na pasta antes de compactar.
+
+PowerShell — comandos para a pasta criada neste computador
+cd "C:\Users\ruial\Documents\Codex\2026-11-02\new-chat\ObservatorioDadosPublicos"
+& "$env:USERPROFILE\anaconda3\python.exe" api_utilizadores.py
+& "$env:USERPROFILE\anaconda3\python.exe" scraping_citacoes.py
+
+Não confunda o sucesso do teste com dados de referência com uma recolha online feita no Spyder. O ficheiro Evidencias.txt identifica o contexto dos testes.

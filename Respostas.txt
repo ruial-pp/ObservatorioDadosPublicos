@@ -1,0 +1,113 @@
+UFCD 10806
+Atividade Prática Final do Módulo 5
+Observatório de Dados Públicos
+Rui Pereira
+
+PARTE A
+
+5. Consultar a API
+
+requests.get(url) envia um pedido HTTP GET ao endereço indicado e devolve um objeto de resposta.
+timeout=10 limita a espera para estabelecer a ligação e a espera entre dados recebidos. Não agenda o programa nem define uma duração total máxima de dez segundos para toda a transferência.
+raise_for_status() lança uma exceção se a resposta tiver um erro HTTP, como 404 ou 500.
+resposta.json() interpreta o corpo JSON e devolve estruturas Python, como listas e dicionários.
+
+6. Campos de cada utilizador
+
+O campo name contém o nome e o campo email contém o endereço de email fictício. Como cada pessoa é um dicionário, acedo aos campos com pessoa["name"] e pessoa["email"]. Seleciono apenas esses dois campos para exportar.
+
+7. Quantidade e evidência da API
+
+O conjunto de referência contém dez utilizadores. Os dez nomes do CSV fornecido nas aulas correspondem aos observados na consulta Web da API.
+O teste no kernel do Spyder apresentou "Total de utilizadores: 10" e os nomes e emails. O registo de execução está em Evidencias.txt.
+Durante o teste, requests.get foi substituído por uma resposta de referência. O pedido online direto pelo Python falhou na resolução DNS neste ambiente. Falta executar a recolha online no computador do formando e guardar a captura da consola Spyder.
+
+8. Quantidade de citações
+
+Foram identificadas dez citações na primeira página consultada através da pesquisa Web.
+O teste do script no kernel do Spyder com uma resposta HTML reconstruída confirmou a extração de dez registos. Foi usada apenas a primeira página.
+
+9. Funções utilizadas na extração
+
+BeautifulSoup interpreta o HTML e permite pesquisar a sua estrutura.
+find_all("div", class_="quote") encontra os blocos div com a classe quote.
+select_one("span.text") encontra o primeiro elemento span com a classe text no bloco atual. select_one("small.author") encontra o autor.
+get_text(strip=True) extrai o texto e remove espaços exteriores.
+append() acrescenta cada dicionário com texto e autor ao fim da lista registos.
+
+10. Influência do HTML
+
+O script procura etiquetas e classes concretas. Se a página alterar div.quote, span.text ou small.author, os seletores podem deixar de encontrar os dados. O programa verifica se cada bloco tem texto e autor e apresenta uma mensagem se faltar um desses elementos.
+
+11. Criação dos CSV
+
+Os scripts criaram utilizadores.csv e citacoes.csv na pasta do projeto durante os testes com respostas de referência. Confirmei dez registos em cada ficheiro, além do cabeçalho. A exportação está dentro do bloco de sucesso, depois da consulta e interpretação. Uma falha de rede não apaga o CSV anterior.
+Usei Path(__file__).parent para guardar junto ao script, seguindo o exemplo CriarAPI.py fornecido nas aulas.
+
+12. Confirmação no Excel
+
+A leitura programática confirmou as duas colunas, os cabeçalhos, os dez registos, os acentos e a codificação UTF-8 com BOM.
+Cabeçalhos de utilizadores.csv: nome e email.
+Cabeçalhos de citacoes.csv: texto e autor.
+Falta a confirmação visual no Excel. Abra cada CSV e confira onze linhas, incluindo o cabeçalho. Se as colunas não se separarem automaticamente, use Dados > De Texto/CSV e escolha UTF-8 e ponto e vírgula.
+
+13. Opções de exportação
+
+encoding="utf-8-sig" grava UTF-8 com uma marca inicial, o BOM, que ajuda o Excel a identificar a codificação e a apresentar os acentos.
+delimiter=";" define o ponto e vírgula como separador das colunas.
+writeheader() escreve a primeira linha com os nomes definidos em fieldnames.
+writerows() escreve todos os dicionários da lista, respeitando as colunas definidas.
+newline="" permite à biblioteca csv gerir as mudanças de linha e evita linhas vazias adicionais no Windows.
+
+PARTE B E REFLEXÃO
+
+14. API e Web Scraping
+
+Uma API disponibiliza dados estruturados para outros programas, por exemplo em JSON. No Web Scraping, o programa obtém o HTML de uma página e localiza os elementos que contêm os dados. A extração depende das etiquetas e classes da página.
+
+15. Vantagens do CSV
+
+É um formato de texto simples e leve, com uma linha por registo e colunas identificadas. Pode ser aberto no Excel e importado por ferramentas de análise. O separador e a codificação devem ser conhecidos para a leitura ser correta.
+
+16. Melhoria escolhida
+
+Escolhi a opção B, estatísticas de citações. A melhoria transforma a lista de citações num resumo por autor, mostrando quantas citações cada autor tem na página e quantos autores diferentes existem.
+A função apresentar_estatisticas(registos) percorre a lista, acumula as contagens num dicionário com if/else e apresenta o resultado com for. A ordem é a da primeira ocorrência de cada autor na página. A função utiliza os registos já recolhidos e não faz novos pedidos HTTP.
+Quando a lista está vazia, apresenta "Não existem citações para calcular estatísticas.".
+
+17. Testes e resultados
+
+Teste 1 — Dez citações de referência da primeira página.
+Resultado confirmado: Albert Einstein com três citações e os sete restantes autores com uma citação cada. Total de oito autores e dez citações.
+
+Teste 2 — Lista vazia.
+Executei apresentar_estatisticas([]).
+Resultado confirmado: mensagem de ausência de citações e devolução de um dicionário vazio.
+
+Teste 3 — Autores repetidos num conjunto reduzido.
+Usei três registos, dois de Ana e um de Rui.
+Resultado confirmado: Ana com duas citações e Rui com uma.
+
+Testes adicionais.
+Confirmei o conteúdo dos CSV, os cabeçalhos, o separador e a codificação. Simulei erros de ligação e HTTP, JSON inválido e uma alteração do HTML. Nessas falhas, o CSV anterior foi preservado. Uma página sem blocos quote apresentou zero citações e a mensagem de ausência de estatísticas.
+Os resultados detalhados estão em Evidencias.txt. Os testes do pedido e da interpretação usaram respostas controladas. A recolha online direta e as capturas da interface Spyder ficam por confirmar.
+
+18. git commit e git push
+
+git commit guarda uma versão das alterações preparadas no histórico local.
+git push envia os commits para o repositório remoto, permitindo consultar as versões no GitHub.
+O projeto será entregue com duas versões locais. A ligação GitHub deve ser acrescentada depois de criar o repositório e publicar os commits.
+
+FONTES E MATERIAIS
+
+Enunciado — UFCD10806_Atividade_Pratica_Final_Observatorio_Dados_Publicos.pdf.
+Aula — UFCD10806_Recolha-e-Automatizacao-de-Dados-com-Python.pdf.
+Exemplos — UFCD10806_Formandos.rar, incluindo CriarAPI.py, Tratamento_erros_api.py e os exemplos de Web Scraping.
+API — https://jsonplaceholder.typicode.com/users
+Página de treino — https://quotes.toscrape.com/
+
+ESTADO DA ENTREGA
+
+Código, CSV de referência gerados pelos scripts e testes de lógica concluídos.
+Execução confirmada no kernel do Spyder com respostas de referência.
+A ligação online direta através de requests, a abertura visual no Excel, as capturas da aplicação e a publicação num novo repositório GitHub continuam por confirmar.

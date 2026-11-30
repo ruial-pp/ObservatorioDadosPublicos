@@ -18,14 +18,13 @@ O campo name contém o nome e o campo email contém o endereço de email fictíc
 
 7. Quantidade e evidência da API
 
-O conjunto de referência contém dez utilizadores. Os dez nomes do CSV fornecido nas aulas correspondem aos observados na consulta Web da API.
-O teste no kernel do Spyder apresentou "Total de utilizadores: 10" e os nomes e emails. O registo de execução está em Evidencias.txt.
-Durante o teste, requests.get foi substituído por uma resposta de referência. O pedido online direto pelo Python falhou na resolução DNS neste ambiente. Falta executar a recolha online no computador do formando e guardar a captura da consola Spyder.
+A execução online de api_utilizadores.py no Spyder apresentou "Total de utilizadores: 10", os dez nomes e emails e a mensagem de criação de utilizadores.csv.
+A captura da consola enviada pelo formando confirma a execução no seu computador. Os testes iniciais com respostas controladas estão identificados separadamente em Evidencias.txt.
 
 8. Quantidade de citações
 
-Foram identificadas dez citações na primeira página consultada através da pesquisa Web.
-O teste do script no kernel do Spyder com uma resposta HTML reconstruída confirmou a extração de dez registos. Foi usada apenas a primeira página.
+A execução online de scraping_citacoes.py no Spyder recolheu dez citações da primeira página de Quotes to Scrape e confirmou a criação de citacoes.csv.
+O resumo apresentou oito autores: Albert Einstein com três citações e os restantes sete autores com uma cada.
 
 9. Funções utilizadas na extração
 
@@ -41,15 +40,17 @@ O script procura etiquetas e classes concretas. Se a página alterar div.quote, 
 
 11. Criação dos CSV
 
-Os scripts criaram utilizadores.csv e citacoes.csv na pasta do projeto durante os testes com respostas de referência. Confirmei dez registos em cada ficheiro, além do cabeçalho. A exportação está dentro do bloco de sucesso, depois da consulta e interpretação. Uma falha de rede não apaga o CSV anterior.
+Os scripts confirmaram a criação de utilizadores.csv e citacoes.csv na pasta dos scripts durante a execução online no Spyder. Cada ficheiro tem dez registos, além do cabeçalho, conforme as capturas do Excel.
+A exportação está dentro do bloco de sucesso, depois da consulta e interpretação. Uma falha de rede não apaga o CSV anterior.
 Usei Path(__file__).parent para guardar junto ao script, seguindo o exemplo CriarAPI.py fornecido nas aulas.
 
 12. Confirmação no Excel
 
-A leitura programática confirmou as duas colunas, os cabeçalhos, os dez registos, os acentos e a codificação UTF-8 com BOM.
-Cabeçalhos de utilizadores.csv: nome e email.
-Cabeçalhos de citacoes.csv: texto e autor.
-Falta a confirmação visual no Excel. Abra cada CSV e confira onze linhas, incluindo o cabeçalho. Se as colunas não se separarem automaticamente, use Dados > De Texto/CSV e escolha UTF-8 e ponto e vírgula.
+A abertura dos dois CSV no Excel foi confirmada pelas capturas enviadas pelo formando.
+utilizadores.csv: duas colunas, nome e email, e dez linhas de dados.
+citacoes.csv: duas colunas, texto e autor, e dez linhas de dados.
+Cada tabela ocupa onze linhas, incluindo o cabeçalho. A coluna texto aparece estreita na captura; é possível alargá-la para ler as citações.
+Os testes técnicos anteriores também confirmaram o separador ponto e vírgula e a codificação UTF-8 com BOM.
 
 13. Opções de exportação
 
@@ -77,26 +78,31 @@ Quando a lista está vazia, apresenta "Não existem citações para calcular est
 
 17. Testes e resultados
 
-Teste 1 — Dez citações de referência da primeira página.
-Resultado confirmado: Albert Einstein com três citações e os sete restantes autores com uma citação cada. Total de oito autores e dez citações.
+Teste 1 - Recolha online no Spyder.
+A API apresentou dez utilizadores e criou o CSV. O scraping recolheu dez citações, criou o CSV e apresentou oito autores: Albert Einstein com três citações e os restantes sete com uma cada. Confirmado pelas capturas.
 
-Teste 2 — Lista vazia.
+Teste 2 - Lista vazia na consola do Spyder.
 Executei apresentar_estatisticas([]).
-Resultado confirmado: mensagem de ausência de citações e devolução de um dicionário vazio.
+Resultado confirmado na captura: "Não existem citações para calcular estatísticas." e devolução de um dicionário vazio.
 
-Teste 3 — Autores repetidos num conjunto reduzido.
-Usei três registos, dois de Ana e um de Rui.
-Resultado confirmado: Ana com duas citações e Rui com uma.
+Teste 3 - Autores repetidos num conjunto reduzido, em teste técnico controlado.
+Foram usados três registos, dois de Ana e um de Rui.
+Resultado: Ana com duas citações e Rui com uma.
 
-Testes adicionais.
-Confirmei o conteúdo dos CSV, os cabeçalhos, o separador e a codificação. Simulei erros de ligação e HTTP, JSON inválido e uma alteração do HTML. Nessas falhas, o CSV anterior foi preservado. Uma página sem blocos quote apresentou zero citações e a mensagem de ausência de estatísticas.
-Os resultados detalhados estão em Evidencias.txt. Os testes do pedido e da interpretação usaram respostas controladas. A recolha online direta e as capturas da interface Spyder ficam por confirmar.
+Testes adicionais controlados.
+Foram verificados os cabeçalhos, o separador e a codificação dos CSV. Foram simulados erros de ligação e HTTP, JSON inválido e alteração do HTML; nessas falhas, o CSV anterior foi preservado. Uma página sem blocos quote apresentou zero citações e a mensagem de ausência de estatísticas.
+Estes testes simulados não representam falhas observadas na recolha online do formando. O contexto está registado em Evidencias.txt.
 
 18. git commit e git push
 
 git commit guarda uma versão das alterações preparadas no histórico local.
 git push envia os commits para o repositório remoto, permitindo consultar as versões no GitHub.
-O projeto será entregue com duas versões locais. A ligação GitHub deve ser acrescentada depois de criar o repositório e publicar os commits.
+O push para main terminou com sucesso. A captura do GitHub confirma a publicação dos dois commits da atividade.
+
+Repositório público: https://github.com/ruial-pp/ObservatorioDadosPublicos
+Primeira versão - 41e71fa: https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/41e71fa
+Melhoria autónoma - dcd01ab: https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/dcd01ab
+Histórico completo: https://github.com/ruial-pp/ObservatorioDadosPublicos/commits/main
 
 FONTES E MATERIAIS
 
@@ -108,6 +114,6 @@ Página de treino — https://quotes.toscrape.com/
 
 ESTADO DA ENTREGA
 
-Código, CSV de referência gerados pelos scripts e testes de lógica concluídos.
-Execução confirmada no kernel do Spyder com respostas de referência.
-A ligação online direta através de requests, a abertura visual no Excel, as capturas da aplicação e a publicação num novo repositório GitHub continuam por confirmar.
+Recolha online no Spyder, exportação dos dois CSV, resumo por autor, teste de lista vazia e abertura no Excel confirmados pelas capturas.
+Publicação dos dois commits da atividade no GitHub confirmada.
+Os textos foram atualizados em 30/11/2026. Falta incluir os ficheiros das capturas no pacote de entrega, publicar esta atualização documental e gerar o ZIP final.

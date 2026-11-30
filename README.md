@@ -20,11 +20,10 @@ from bs4 import BeautifulSoup
 print("Ambiente preparado")
 ```
 
-Se faltar uma biblioteca, use o interpretador que o comando anterior mostrou. Exemplo no PowerShell com o ambiente Anaconda deste computador:
+O ambiente confirmado nas capturas usa o interpretador:
+`C:\Users\ruial\AppData\Local\spyder-6\envs\spyder-runtime\python.exe`.
 
-```powershell
-& "$env:USERPROFILE\anaconda3\python.exe" -m pip install requests beautifulsoup4
-```
+Os imports de requests e BeautifulSoup terminaram com a mensagem "Ambiente preparado". Não foi necessário instalar bibliotecas. Comandos PowerShell não devem ser colados num ficheiro Python.
 
 ## Execução
 
@@ -48,7 +47,7 @@ Os scripts gravam os ficheiros junto ao código, mesmo se a pasta de trabalho do
 - api_utilizadores.py consulta a API e grava utilizadores.csv com as colunas nome e email.
 - scraping_citacoes.py extrai texto e autor e grava citacoes.csv.
 - exportar_csv.py fica reservado, conforme a nota técnica do enunciado.
-- utilizadores.csv e citacoes.csv contêm os dados de referência das fontes de demonstração.
+- utilizadores.csv e citacoes.csv contêm dez registos de cada fonte de demonstração. A recolha online e a abertura dos CSV no Excel foram confirmadas pelas capturas do formando.
 - Respostas.txt contém as respostas e a reflexão.
 - Evidencias.txt contém o contexto e os resultados dos testes.
 
@@ -72,9 +71,14 @@ Testes registados:
 
 ## Verificações e recolha online
 
-Os testes de lógica, exportação e execução no kernel do Spyder usaram respostas de referência, com substituição do transporte HTTP durante o teste. As fontes foram consultadas pela pesquisa Web em 30 de novembro de 2026. O HTML usado no teste foi reconstruído com os seletores indicados no enunciado e os textos observados na página.
+Em 30/11/2026, as capturas enviadas pelo formando confirmaram:
+- Execução online no Spyder: dez utilizadores e criação de utilizadores.csv.
+- Scraping online: dez citações, criação de citacoes.csv e resumo de oito autores.
+- Albert Einstein com três citações e os outros sete autores com uma cada.
+- Teste apresentar_estatisticas([]) com a mensagem de ausência de citações.
+- Abertura dos dois CSV no Excel, cada um com duas colunas e dez linhas de dados.
 
-Os CSV foram escritos pelos scripts nestes testes. A chamada direta de requests à Internet ficou por confirmar no ambiente de execução, onde a resolução de nomes falhou. Execute os dois scripts no seu computador para confirmar a recolha online e substituir os CSV. A abertura visual no Excel e as capturas da aplicação Spyder também devem ser confirmadas na entrega.
+Os testes técnicos iniciais usaram respostas HTTP controladas e HTML reconstruído. A limitação de DNS desse ambiente de teste não impediu a recolha online posterior no computador do formando. Evidencias.txt distingue os dois contextos.
 
 ## Fontes
 
@@ -85,19 +89,20 @@ A recolha HTML abrange a primeira página.
 
 ## Git e GitHub
 
-O repositório local tem duas versões, a parte orientada e a melhoria autónoma. O ficheiro ObservatorioDadosPublicos.bundle, entregue ao lado da pasta, permite restaurar o histórico:
+Repositório público: https://github.com/ruial-pp/ObservatorioDadosPublicos
 
-```bash
-git clone --branch main ObservatorioDadosPublicos.bundle ObservatorioDadosPublicos-git
-cd ObservatorioDadosPublicos-git
+Os dois commits da atividade foram publicados na branch main, conforme as capturas do GitHub e do PowerShell:
+- [41e71fa - Criar observatorio de dados publicos](https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/41e71fa)
+- [dcd01ab - Adicionar melhoria autonoma ao observatorio](https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/dcd01ab)
+
+Consulte o [histórico completo](https://github.com/ruial-pp/ObservatorioDadosPublicos/commits/main) para atualizações posteriores.
+
+Para obter o projeto com o histórico:
+
+```powershell
+git clone https://github.com/ruial-pp/ObservatorioDadosPublicos.git
+cd ObservatorioDadosPublicos
 git log --oneline
 ```
 
-Crie um repositório GitHub vazio e copie o URL HTTPS. Dentro da cópia obtida pelo comando anterior, substitua URL_DO_REPOSITORIO:
-
-```bash
-git remote set-url origin URL_DO_REPOSITORIO
-git push -u origin main
-```
-
-Registe o URL na entrega e guarde uma captura do histórico no GitHub.
+O bundle incluído no pacote inicial preserva os dois commits da atividade. Esta atualização dos textos deve ser publicada antes de gerar o ZIP final. As capturas apresentadas na conversa ainda precisam de ser incluídas no pacote.

@@ -1,7 +1,46 @@
+UFCD 10806 | Módulo 5 | Confirmações finais em 30/11/2026
+
+EVIDÊNCIAS APRESENTADAS PELO FORMANDO
+
+1. Ambiente Spyder
+Interpretador: C:\Users\ruial\AppData\Local\spyder-6\envs\spyder-runtime\python.exe
+Importação de requests e BeautifulSoup concluída: "Ambiente preparado".
+
+2. Recolha online - api_utilizadores.py
+A consola do Spyder apresentou dez utilizadores, os nomes e emails e a mensagem de criação de utilizadores.csv.
+
+3. Recolha online - scraping_citacoes.py
+A consola apresentou dez citações e a mensagem de criação de citacoes.csv.
+Resumo: Albert Einstein: 3; J.K. Rowling: 1; Jane Austen: 1; Marilyn Monroe: 1; André Gide: 1; Thomas A. Edison: 1; Eleanor Roosevelt: 1; Steve Martin: 1.
+Total de autores: 8.
+
+4. Lista vazia - consola do Spyder
+Comando: apresentar_estatisticas([])
+Mensagem: Não existem citações para calcular estatísticas.
+Retorno: dicionário vazio.
+
+5. Abertura no Excel
+utilizadores.csv: colunas nome e email; dez linhas de dados.
+citacoes.csv: colunas texto e autor; dez linhas de dados.
+Onze linhas em cada tabela, contando o cabeçalho.
+
+6. Publicação no GitHub
+A captura do PowerShell confirma o push bem-sucedido de main e o acompanhamento de origin/main.
+A captura do GitHub mostra os dois commits da atividade.
+Repositório público: https://github.com/ruial-pp/ObservatorioDadosPublicos
+Primeira versão - 41e71fa: https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/41e71fa
+Melhoria autónoma - dcd01ab: https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/dcd01ab
+Histórico completo: https://github.com/ruial-pp/ObservatorioDadosPublicos/commits/main
+
+Estas confirmações baseiam-se nas capturas enviadas pelo formando na conversa. Os ficheiros das imagens ainda devem ser incluídos no pacote final.
+
+REGISTOS DOS TESTES TÉCNICOS INICIAIS
+Os registos seguintes são preservados com o seu contexto original. As respostas controladas não devem ser confundidas com a recolha online posterior.
+
 UFCD 10806 | Módulo 5 | Evidências de execução e testes
 
 Execução técnica no kernel do Spyder, através de runfile, em 30/11/2026.
-Estas evidências são registos de consola. A interface gráfica do Spyder e o Excel não foram verificados.
+Os registos abaixo pertencem aos testes técnicos iniciais com respostas controladas. A execução online na interface do Spyder e a abertura no Excel foram confirmadas posteriormente pelas capturas do formando, descritas na secção inicial deste ficheiro.
 O transporte requests.get foi substituído por respostas de referência durante os testes.
 Os nomes e emails vêm do CSV fornecido nas aulas, confrontado com a API consultada na Web.
 Os textos e autores foram observados na consulta Web de Quotes to Scrape.

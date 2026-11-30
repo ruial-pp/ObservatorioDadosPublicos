@@ -1,18 +1,25 @@
 FINALIZAR A ENTREGA
-Observatório de Dados Públicos | UFCD 10806
+Observatório de Dados Públicos | UFCD 10806 | Rui Pereira
+Atualização: 30/11/2026
 
-1. Abra a pasta ObservatorioDadosPublicos no Spyder.
-2. Confirme o interpretador e as duas bibliotecas, conforme o README.
-3. Execute api_utilizadores.py com F5. Confirme a mensagem de sucesso e guarde uma captura da consola.
-4. Execute scraping_citacoes.py com F5. Confirme a exportação e o resumo por autor. Guarde outra captura.
-5. Na consola, execute apresentar_estatisticas([]) e guarde uma captura da mensagem de ausência de resultados.
-6. Abra os dois CSV no Excel e confirme nome/email e texto/autor em duas colunas, com dez linhas de dados se os serviços mantiverem o conjunto atual.
-7. Crie um repositório GitHub vazio. Restaure o histórico do bundle e publique conforme o README.
-8. Acrescente os links do repositório e dos commits ao documento de respostas e inclua as capturas na pasta antes de compactar.
+CONFIRMADO PELAS CAPTURAS
+- Interpretador do Spyder identificado e imports de requests e BeautifulSoup concluídos.
+- API executada online: dez utilizadores e CSV criado.
+- Scraping executado online: dez citações, CSV criado e oito autores.
+- Teste de lista vazia com a mensagem esperada.
+- Dois CSV abertos no Excel: duas colunas e dez linhas de dados em cada.
+- Repositório público criado e dois commits da atividade publicados.
+- Links acrescentados a Respostas.txt, README.md e Evidencias.txt.
 
-PowerShell — comandos para a pasta criada neste computador
-cd "C:\Users\ruial\Documents\Codex\2026-11-02\new-chat\ObservatorioDadosPublicos"
-& "$env:USERPROFILE\anaconda3\python.exe" api_utilizadores.py
-& "$env:USERPROFILE\anaconda3\python.exe" scraping_citacoes.py
+Repositório público: https://github.com/ruial-pp/ObservatorioDadosPublicos
+Primeira versão - 41e71fa: https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/41e71fa
+Melhoria autónoma - dcd01ab: https://github.com/ruial-pp/ObservatorioDadosPublicos/commit/dcd01ab
+Histórico completo: https://github.com/ruial-pp/ObservatorioDadosPublicos/commits/main
 
-Não confunda o sucesso do teste com dados de referência com uma recolha online feita no Spyder. O ficheiro Evidencias.txt identifica o contexto dos testes.
+PASSOS RESTANTES
+1. Guardar as capturas numa pasta Capturas dentro do projeto: API, scraping e estatísticas, lista vazia, os dois CSV no Excel, repositório e push.
+2. Publicar os textos atualizados no GitHub.
+3. Gerar um novo ZIP com o código, CSV, textos atualizados e capturas. Não entregar o ZIP inicial com os textos antigos.
+4. Confirmar que o ZIP abre e que contém todos os ficheiros antes da submissão.
+
+Os testes técnicos com respostas controladas estão identificados em Evidencias.txt. A recolha online posterior está confirmada pelas capturas do formando.
